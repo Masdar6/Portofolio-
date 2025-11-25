@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiservice Digital Freelancer - Abyss Portfolio</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        overflow-x: hidden;
+        background: #0a0a12;
+        color: #ffffff;
+      }
+
+      :root {
+        --abyss-black: #0a0a12;
+        --abyss-navy: #0f1626;
+        --abyss-blue: #13203f;
+        --neon-blue: #00afff;
+        --neon-purple: #9c4aff;
+      }
+
+      /* Animated Gradient Background */
+      .abyss-gradient {
+        background: linear-gradient(
+          135deg,
+          #0a0a12 0%,
+          #0f1626 25%,
+          #13203f 50%,
+          #1a1a3e 75%,
+          #0a0a12 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 20s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Glassmorphism */
+      .glass-card {
+        background: rgba(15, 22, 38, 0.6);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 175, 255, 0.1);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .glass-card:hover {
+        background: rgba(15, 22, 38, 0.8);
+        border: 1px solid rgba(0, 175, 255, 0.3);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(0, 175, 255, 0.2);
+      }
+
+      /* Neon Glow Effects */
+      .neon-text-blue {
+        color: var(--neon-blue);
+        text-shadow: 0 0 10px rgba(0, 175, 255, 0.8),
+          0 0 20px rgba(0, 175, 255, 0.6), 0 0 40px rgba(0, 175, 255, 0.4);
+      }
+
+      .neon-text-purple {
+        color: var(--neon-purple);
+        text-shadow: 0 0 10px rgba(156, 74, 255, 0.8),
+          0 0 20px rgba(156, 74, 255, 0.6), 0 0 40px rgba(156, 74, 255, 0.4);
+      }
+
+      .neon-border-blue {
+        border: 2px solid rgba(0, 175, 255, 0.5);
+        box-shadow: 0 0 20px rgba(0, 175, 255, 0.4),
+          inset 0 0 20px rgba(0, 175, 255, 0.1);
+      }
+
+      .neon-glow-blue {
+        box-shadow: 0 0 30px rgba(0, 175, 255, 0.6),
+          0 0 60px rgba(0, 175, 255, 0.4);
+      }
+
+      .neon-glow-purple {
+        box-shadow: 0 0 30px rgba(156, 74, 255, 0.6),
+          0 0 60px rgba(156, 74, 255, 0.4);
+      }
+
+      /* Floating Animation */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .floating {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px) translateX(0px);
+        }
+        50% {
+          transform: translateY(-15px) translateX(10px);
+        }
+      }
+
+      .floating-slow {
+        animation: floatSlow 8s ease-in-out infinite;
+      }
+
+      /* Pulse Glow Animation */
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(0, 175, 255, 0.4),
+            0 0 40px rgba(0, 175, 255, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(0, 175, 255, 0.8),
+            0 0 80px rgba(0, 175, 255, 0.4);
+        }
+      }
+
+      .pulse-glow {
+        animation: pulseGlow 3s ease-in-out infinite;
+      }
+
+      /* Particles */
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: particleFloat 10s infinite;
+      }
+
+      .particle-blue {
+        background: var(--neon-blue);
+        box-shadow: 0 0 10px var(--neon-blue);
+      }
+
+      .particle-purple {
+        background: var(--neon-purple);
+        box-shadow: 0 0 10px var(--neon-purple);
+      }
+
+      @keyframes particleFloat {
+        0% {
+          transform: translateY(100%) translateX(0) scale(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-100%) translateX(100px) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* Buttons */
+      .btn-neon {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .btn-neon::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .btn-neon:hover::before {
+        left: 100%;
+      }
+
+      .btn-neon:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 40px rgba(0, 175, 255, 0.5);
+      }
+
+      /* Profile Image */
+      .profile-hero-image {
+        width: 400px;
+        height: 400px;
+        border-radius: 20px;
+        object-fit: cover;
+        border: 3px solid rgba(0, 175, 255, 0.5);
+      }
+
+      .profile-hero-placeholder {
+        width: 400px;
+        height: 400px;
+        border-radius: 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 175, 255, 0.3),
+          rgba(156, 74, 255, 0.3)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 120px;
+        border: 3px solid rgba(0, 175, 255, 0.5);
+      }
+
+      /* Portfolio Grid */
+      .portfolio-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        cursor: pointer;
+      }
+
+      .portfolio-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 175, 255, 0.9),
+          rgba(156, 74, 255, 0.9)
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .portfolio-item:hover .portfolio-overlay {
+        opacity: 1;
+      }
+
+      .portfolio-item:hover {
+        transform: scale(1.05);
+        transition: transform 0.4s ease;
+      }
+
+      /* Animated Waves */
+      .wave-container {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 150px;
+        overflow: hidden;
+      }
+
+      .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 200%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--neon-blue),
+          var(--neon-purple)
+        );
+        opacity: 0.1;
+        animation: waveMove 10s linear infinite;
+      }
+
+      @keyframes waveMove {
+        0% {
+          transform: translateX(0) translateY(0);
+        }
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+
+      /* Smooth Scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Navigation */
+      nav {
+        background: rgba(10, 10, 18, 0.9);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 175, 255, 0.1);
+      }
+
+      /* Service Card 3D */
+      .service-card-3d {
+        transform-style: preserve-3d;
+        transition: transform 0.5s ease;
+      }
+
+      .service-card-3d:hover {
+        transform: rotateY(5deg) rotateX(5deg);
+      }
+
+      /* Testimonial Dots */
+      .testimonial-dots {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--neon-blue);
+        box-shadow: 0 0 10px var(--neon-blue);
+        animation: pulseGlow 2s ease-in-out infinite;
+      }
+
+      /* Line Glow */
+      .line-glow {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--neon-blue),
+          var(--neon-purple),
+          transparent
+        );
+        box-shadow: 0 0 10px rgba(0, 175, 255, 0.5);
+      }
+
+      /* Testimonial Carousel Animation */
+      .testimonial-slide {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .profile-hero-image,
+        .profile-hero-placeholder {
+          width: 280px;
+          height: 280px;
+        }
+      }
+
+      /* Section Spacing */
+      section {
+        position: relative;
+        z-index: 10;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="abyss-gradient">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex items-center">
+            <span id="nav-brand" class="text-2xl font-bold neon-text-blue"
+              >Digital Multiservice</span
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#hero"
+              class="text-gray-300 hover:text-[#00AFFF] transition duration-300"
+              >Beranda</a
+            >
+            <a
+              href="#about"
+              class="text-gray-300 hover:text-[#00AFFF] transition duration-300"
+              >Tentang</a
+            >
+            <a
+              href="#services"
+              class="text-gray-300 hover:text-[#00AFFF] transition duration-300"
+              >Layanan</a
+            >
+            <a
+              href="#portfolio"
+              class="text-gray-300 hover:text-[#00AFFF] transition duration-300"
+              >Portofolio</a
+            >
+            <a
+              href="#testimonials"
+              class="text-gray-300 hover:text-[#00AFFF] transition duration-300"
+              >Testimoni</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-300 hover:text-[#00AFFF] transition duration-300"
+              >Kontak</a
+            >
+          </div>
+          <button id="mobile-menu-btn" class="md:hidden text-gray-300">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewbox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-[#0F1626] bg-opacity-95">
+        <div class="px-4 py-4 space-y-3">
+          <a href="#hero" class="block text-gray-300 hover:text-[#00AFFF] py-2"
+            >Beranda</a
+          >
+          <a href="#about" class="block text-gray-300 hover:text-[#00AFFF] py-2"
+            >Tentang</a
+          >
+          <a
+            href="#services"
+            class="block text-gray-300 hover:text-[#00AFFF] py-2"
+            >Layanan</a
+          >
+          <a
+            href="#portfolio"
+            class="block text-gray-300 hover:text-[#00AFFF] py-2"
+            >Portofolio</a
+          >
+          <a
+            href="#testimonials"
+            class="block text-gray-300 hover:text-[#00AFFF] py-2"
+            >Testimoni</a
+          >
+          <a
+            href="#contact"
+            class="block text-gray-300 hover:text-[#00AFFF] py-2"
+            >Kontak</a
+          >
+        </div>
+      </div>
+    </nav>
+    <!-- Hero Section -->
+    <section
+      id="hero"
+      class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+    >
+      <!-- Particles Background -->
+      <div class="particles" id="particles-container"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <!-- Left Content -->
+          <div class="text-center md:text-left space-y-8 floating-slow">
+            <div class="inline-block">
+              <span
+                class="px-6 py-2 rounded-full glass-card text-[#00AFFF] text-sm font-semibold"
+                >✨ Profesional &amp; Terpercaya</span
+              >
+            </div>
+            <h1
+              id="hero-heading"
+              class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
+            >
+              <span class="neon-text-blue">Multiservice</span> Digital
+              Freelancer —<br /><span class="neon-text-purple"
+                >Design, Website, &amp; Document Expert</span
+              >
+            </h1>
+            <p
+              id="hero-subheading"
+              class="text-lg md:text-xl text-gray-300 leading-relaxed"
+            >
+              Mengerjakan proyek digital dari rumah: desain, website, dokumen,
+              skripsi, dan kebutuhan kreatif lainnya.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+            >
+              <a
+                href="#contact"
+                class="btn-neon inline-flex items-center justify-center bg-[#00AFFF] text-white px-8 py-4 rounded-lg font-semibold text-lg neon-glow-blue"
+              >
+                <svg
+                  class="w-6 h-6 mr-2"
+                  fill="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                  />
+                </svg>
+                Chat WhatsApp
+              </a>
+              <a
+                href="#portfolio"
+                class="btn-neon inline-flex items-center justify-center glass-card px-8 py-4 rounded-lg font-semibold text-lg neon-border-blue"
+              >
+                Lihat Portofolio
+              </a>
+            </div>
+          </div>
+          <!-- Right Content - Profile Image -->
+          <div class="flex justify-center floating">
+            <div id="profile-hero-container" class="pulse-glow rounded-3xl">
+              <div class="profile-hero-placeholder"><span>👤</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About Me Section -->
+    <section id="about" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            <span class="neon-text-blue">Tentang</span>
+            <span class="neon-text-purple">Saya</span>
+          </h2>
+          <div
+            class="w-32 h-1 mx-auto"
+            style="background: linear-gradient(90deg, #00afff, #9c4aff)"
+          ></div>
+        </div>
+        <div class="max-w-5xl mx-auto">
+          <div
+            class="glass-card rounded-3xl p-8 md:p-12 mb-16 neon-border-blue"
+          >
+            <p
+              id="about-description"
+              class="text-lg md:text-xl text-gray-300 leading-relaxed text-center mb-8"
+            >
+              Saya adalah freelancer yang menyediakan layanan desain digital,
+              editing skripsi, data entry, hingga pembuatan website sederhana.
+              Berpengalaman dalam berbagai proyek digital dengan fokus pada
+              kualitas dan ketepatan waktu.
+            </p>
+          </div>
+          <!-- Skills -->
+          <div class="text-center mb-8">
+            <h3 class="text-3xl font-bold mb-2">
+              <span class="neon-text-blue">Keahlian</span>
+              <span class="neon-text-purple">Utama</span>
+            </h3>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Skill Item 1 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">🎨</div>
+              <h4 class="text-lg font-semibold text-[#00AFFF]">Desain Canva</h4>
+            </div>
+            <!-- Skill Item 2 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">📱</div>
+              <h4 class="text-lg font-semibold text-[#9C4AFF]">UI Design</h4>
+            </div>
+            <!-- Skill Item 3 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">💻</div>
+              <h4 class="text-lg font-semibold text-[#00AFFF]">HTML/CSS</h4>
+            </div>
+            <!-- Skill Item 4 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">⚡</div>
+              <h4 class="text-lg font-semibold text-[#9C4AFF]">Laravel</h4>
+            </div>
+            <!-- Skill Item 5 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">📄</div>
+              <h4 class="text-lg font-semibold text-[#00AFFF]">Layouting</h4>
+            </div>
+            <!-- Skill Item 6 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">⌨️</div>
+              <h4 class="text-lg font-semibold text-[#9C4AFF]">Data Entry</h4>
+            </div>
+            <!-- Skill Item 7 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">✏️</div>
+              <h4 class="text-lg font-semibold text-[#00AFFF]">
+                Editing Dokumen
+              </h4>
+            </div>
+            <!-- Skill Item 8 -->
+            <div
+              class="glass-card rounded-2xl p-8 text-center hover:scale-105 transition-transform duration-300"
+            >
+              <div class="text-6xl mb-4">📚</div>
+              <h4 class="text-lg font-semibold text-[#9C4AFF]">Jasa Skripsi</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            <span class="neon-text-purple">Layanan</span>
+            <span class="neon-text-blue">Utama</span>
+          </h2>
+          <div
+            class="w-32 h-1 mx-auto"
+            style="background: linear-gradient(90deg, #9c4aff, #00afff)"
+          ></div>
+          <p class="text-lg text-gray-400 mt-4">
+            Solusi digital lengkap untuk kebutuhan Anda
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Service Category A -->
+          <div
+            class="glass-card rounded-3xl p-8 service-card-3d neon-border-blue"
+          >
+            <div class="flex items-center mb-8">
+              <div class="text-5xl mr-4">🎨</div>
+              <h3 class="text-3xl font-bold neon-text-blue">
+                Jual Desain Digital
+              </h3>
+            </div>
+            <div class="space-y-4">
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📊 Template PPT</span>
+                <span class="font-bold text-[#00AFFF]">Rp 20–35K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📝 Template CV</span>
+                <span class="font-bold text-[#00AFFF]">Rp 15–25K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📌 Template Poster</span>
+                <span class="font-bold text-[#00AFFF]">Rp 10–20K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📱 Feed Instagram</span>
+                <span class="font-bold text-[#00AFFF]">Rp 15–25K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">💌 Undangan Digital</span>
+                <span class="font-bold text-[#00AFFF]">Rp 20–50K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📅 Planner Bulanan</span>
+                <span class="font-bold text-[#00AFFF]">Rp 10–20K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🎬 Thumbnail YouTube</span>
+                <span class="font-bold text-[#00AFFF]">Rp 10–20K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📖 Ebook Mini</span>
+                <span class="font-bold text-[#00AFFF]">Rp 15–35K</span>
+              </div>
+            </div>
+          </div>
+          <!-- Service Category B -->
+          <div
+            class="glass-card rounded-3xl p-8 service-card-3d neon-border-blue"
+          >
+            <div class="flex items-center mb-8">
+              <div class="text-5xl mr-4">💼</div>
+              <h3 class="text-3xl font-bold neon-text-purple">Freelance</h3>
+            </div>
+            <div class="space-y-4">
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🖼️ Desain poster/banner</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 20–40K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🔄 Revisi desain</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 5–15K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📄 Editing dokumen</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 10–30K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">⌨️ Data entry</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 50K / 100 data</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🎨 UI design sederhana</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 50–150K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🌐 Landing page sederhana</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 200–400K</span>
+              </div>
+            </div>
+          </div>
+          <!-- Service Category C -->
+          <div
+            class="glass-card rounded-3xl p-8 service-card-3d neon-border-blue"
+          >
+            <div class="flex items-center mb-8">
+              <div class="text-5xl mr-4">📚</div>
+              <h3 class="text-3xl font-bold neon-text-blue">Jasa Skripsi</h3>
+            </div>
+            <div class="space-y-4">
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">⌨️ Pengetikan</span>
+                <span class="font-bold text-[#00AFFF]">Rp 2–3K/hal</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📖 Rapih Bab 1–5</span>
+                <span class="font-bold text-[#00AFFF]">Rp 50–150K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📊 PPT sidang</span>
+                <span class="font-bold text-[#00AFFF]">Rp 40–60K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📝 Abstrak</span>
+                <span class="font-bold text-[#00AFFF]">Rp 15K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🔍 Typo check</span>
+                <span class="font-bold text-[#00AFFF]">Rp 15–30K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📚 Daftar pustaka otomatis</span>
+                <span class="font-bold text-[#00AFFF]">Rp 10–20K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">✍️ Review bahasa</span>
+                <span class="font-bold text-[#00AFFF]">Rp 20–40K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🎓 Tutor skripsi ringkas</span>
+                <span class="font-bold text-[#00AFFF]">Rp 20–40K</span>
+              </div>
+            </div>
+          </div>
+          <!-- Service Category D -->
+          <div
+            class="glass-card rounded-3xl p-8 service-card-3d neon-border-blue"
+          >
+            <div class="flex items-center mb-8">
+              <div class="text-5xl mr-4">💻</div>
+              <h3 class="text-3xl font-bold neon-text-purple">
+                Jasa Website Sederhana
+              </h3>
+            </div>
+            <div class="space-y-4">
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🌐 Landing page</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 300–500K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🏢 Company profile</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 500K–1.2 jt</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">👤 Website portofolio</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 350–700K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">🛒 Toko tanpa transaksi</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 600K–1.2 jt</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">💌 Undangan digital website</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 100–300K</span>
+              </div>
+              <div
+                class="flex justify-between items-center p-4 rounded-lg bg-[#0A0A12] bg-opacity-50 hover:bg-opacity-80 transition"
+              >
+                <span class="text-gray-300">📋 Form pendaftaran</span>
+                <span class="font-bold text-[#9C4AFF]">Rp 150–300K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            <span class="neon-text-blue">Portofolio</span>
+            <span class="neon-text-purple">Premium</span>
+          </h2>
+          <div
+            class="w-32 h-1 mx-auto"
+            style="background: linear-gradient(90deg, #00afff, #9c4aff)"
+          ></div>
+          <p class="text-lg text-gray-400 mt-4">
+            Beberapa karya terbaik yang telah saya kerjakan
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Portfolio Item 1 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#00AFFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">Template PPT</h4>
+              <p class="text-white text-sm">Presentasi profesional modern</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 2 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#9C4AFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">Template CV</h4>
+              <p class="text-white text-sm">CV minimalis &amp; elegan</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 3 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#00AFFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">Poster Event</h4>
+              <p class="text-white text-sm">Desain poster menarik</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 4 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#9C4AFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">Feed Instagram</h4>
+              <p class="text-white text-sm">Layout estetis &amp; modern</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 5 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#00AFFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">Landing Page</h4>
+              <p class="text-white text-sm">Website responsif modern</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 6 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#9C4AFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">UI Design</h4>
+              <p class="text-white text-sm">Interface clean &amp; intuitif</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 7 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#00AFFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">PPT Skripsi</h4>
+              <p class="text-white text-sm">Presentasi sidang profesional</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 8 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#9C4AFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">
+                Website Portofolio
+              </h4>
+              <p class="text-white text-sm">Portofolio personal elegan</p>
+            </div>
+          </div>
+          <!-- Portfolio Item 9 -->
+          <div class="portfolio-item glass-card h-80">
+            <div
+              class="h-full flex items-center justify-center bg-gradient-to-br from-[#13203F] to-[#0F1626]"
+            >
+              <svg
+                class="w-32 h-32 text-[#00AFFF]"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+            <div class="portfolio-overlay">
+              <h4 class="text-2xl font-bold text-white mb-2">
+                Planner Digital
+              </h4>
+              <p class="text-white text-sm">Planner bulanan estetis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">
+            <span class="neon-text-purple">Testimoni</span>
+            <span class="neon-text-blue">Klien</span>
+          </h2>
+          <div
+            class="w-32 h-1 mx-auto"
+            style="background: linear-gradient(90deg, #9c4aff, #00afff)"
+          ></div>
+          <p class="text-lg text-gray-400 mt-4">
+            Apa kata mereka tentang layanan saya
+          </p>
+        </div>
+        <!-- Testimonial Carousel -->
+        <div id="testimonial-container" class="grid md:grid-cols-3 gap-8">
+          <!-- Testimonials will be rendered here -->
+        </div>
+      </div>
+    </section>
+    <!-- CTA Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+      <!-- Animated Waves -->
+      <div class="wave-container">
+        <div class="wave"></div>
+        <div class="wave" style="animation-delay: -5s; opacity: 0.15"></div>
+        <div class="wave" style="animation-delay: -10s; opacity: 0.2"></div>
+      </div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div
+          class="glass-card rounded-3xl p-12 md:p-16 text-center neon-border-blue neon-glow-blue"
+        >
+          <h2 id="cta-heading" class="text-4xl md:text-5xl font-bold mb-6">
+            <span class="neon-text-blue">Siap</span>
+            <span class="neon-text-purple">Mengerjakan Proyek Anda!</span>
+          </h2>
+          <p
+            id="cta-subheading"
+            class="text-lg md:text-xl mb-10 text-gray-300 max-w-2xl mx-auto"
+          >
+            Hubungi saya untuk desain, website, atau kebutuhan dokumen Anda.
+            Konsultasi gratis!
+          </p>
+          <a
+            id="cta-whatsapp-btn"
+            href="https://wa.me/6282345967212"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-neon inline-flex items-center bg-gradient-to-r from-[#00AFFF] to-[#9C4AFF] text-white px-10 py-5 rounded-xl font-semibold text-lg neon-glow-blue"
+          >
+            <svg class="w-7 h-7 mr-3" fill="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+              />
+            </svg>
+            Chat WhatsApp Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer
+      class="relative py-16"
+      style="border-top: 1px solid rgba(0, 175, 255, 0.2)"
+    >
+      <div class="line-glow absolute top-0 left-0 right-0"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-12 mb-12">
+          <!-- Brand -->
+          <div>
+            <h3
+              id="footer-brand"
+              class="text-3xl font-bold mb-4 neon-text-blue"
+            >
+              Digital Multiservice
+            </h3>
+            <p class="text-gray-400 leading-relaxed">
+              Solusi digital terpercaya untuk kebutuhan desain, website, dan
+              jasa skripsi profesional.
+            </p>
+          </div>
+          <!-- Quick Links -->
+          <div>
+            <h4 class="text-xl font-semibold mb-6 neon-text-purple">
+              Navigasi
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#hero"
+                  class="text-gray-400 hover:text-[#00AFFF] transition duration-300"
+                  >Beranda</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#about"
+                  class="text-gray-400 hover:text-[#00AFFF] transition duration-300"
+                  >Tentang</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#services"
+                  class="text-gray-400 hover:text-[#00AFFF] transition duration-300"
+                  >Layanan</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#portfolio"
+                  class="text-gray-400 hover:text-[#00AFFF] transition duration-300"
+                  >Portofolio</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#testimonials"
+                  class="text-gray-400 hover:text-[#00AFFF] transition duration-300"
+                  >Testimoni</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-400 hover:text-[#00AFFF] transition duration-300"
+                  >Kontak</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Contact Info -->
+          <div>
+            <h4 class="text-xl font-semibold mb-6 neon-text-purple">
+              Hubungi Saya
+            </h4>
+            <div class="space-y-4">
+              <a
+                id="footer-whatsapp"
+                href="https://wa.me/6282345967212"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center text-gray-400 hover:text-[#00AFFF] transition duration-300"
+              >
+                <svg
+                  class="w-6 h-6 mr-3"
+                  fill="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                  /></svg
+                ><span>+628234967212</span>
+              </a>
+              <a
+                id="footer-instagram"
+                href="https://www.instagram.com/mas_.dar_?igsh=bDU4cTg4YW4xMDF1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center text-gray-400 hover:text-[#00AFFF] transition duration-300"
+              >
+                <svg
+                  class="w-6 h-6 mr-3"
+                  fill="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  /></svg
+                ><span>@mas_.dar_.</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Copyright -->
+        <div class="line-glow mb-8"></div>
+        <div class="text-center text-gray-500">
+          <p>© 2024 Digital Multiservice. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Global state
+      let currentTestimonialIndex = 0;
+      let testimonialInterval = null;
+
+      // Static testimonials data
+      const allTestimonials = [
+        {
+          name: "Andi Pratama",
+          role: "Mahasiswa",
+          rating: 5,
+          comment:
+            "Sangat puas dengan hasil desain PPT untuk presentasi tugas akhir saya. Responsif dan hasilnya rapi sekali!",
+        },
+        {
+          name: "Siti Nurhaliza",
+          role: "Pengusaha UMKM",
+          rating: 5,
+          comment:
+            "Jasa pembuatan landing page sangat memuaskan! Website saya jadi terlihat profesional dan modern.",
+        },
+        {
+          name: "Budi Santoso",
+          role: "Karyawan Swasta",
+          rating: 4,
+          comment:
+            "Template CV yang dibuat sangat menarik dan unik. Membantu saya untuk melamar pekerjaan impian.",
+        },
+        {
+          name: "Dewi Lestari",
+          role: "Content Creator",
+          rating: 5,
+          comment:
+            "Desain feed Instagram-nya keren banget! Engagement saya meningkat pesat. Terima kasih!",
+        },
+        {
+          name: "Rudi Hermawan",
+          role: "Mahasiswa S2",
+          rating: 5,
+          comment:
+            "Jasa editing skripsi sangat membantu! Typo check dan layouting-nya rapi. Sangat direkomendasikan!",
+        },
+        {
+          name: "Maya Anggraini",
+          role: "Freelancer",
+          rating: 4,
+          comment:
+            "Puas dengan hasil desain poster event saya. Harga terjangkau dan kualitas oke!",
+        },
+        {
+          name: "Eko Prasetyo",
+          role: "Dosen",
+          rating: 5,
+          comment:
+            "Pembuatan PPT untuk kuliah saya sangat bagus. Visualnya menarik dan mudah dipahami mahasiswa.",
+        },
+        {
+          name: "Linda Wijaya",
+          role: "Event Organizer",
+          rating: 5,
+          comment:
+            "Undangan digital untuk acara saya sangat elegan dan responsif. Klien saya sangat suka!",
+        },
+        {
+          name: "Arif Rahman",
+          role: "Mahasiswa",
+          rating: 4,
+          comment:
+            "Data entry untuk penelitian saya dikerjakan dengan cepat dan akurat. Sangat membantu!",
+        },
+      ];
+
+      // Generate floating particles
+      function generateParticles() {
+        const particlesContainer = document.getElementById(
+          "particles-container"
+        );
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.className = `particle ${
+            i % 2 === 0 ? "particle-blue" : "particle-purple"
+          }`;
+          particle.style.left = Math.random() * 100 + "%";
+          particle.style.animationDelay = Math.random() * 10 + "s";
+          particle.style.animationDuration = 10 + Math.random() * 10 + "s";
+          particlesContainer.appendChild(particle);
+        }
+      }
+
+      generateParticles();
+
+      // Mobile menu toggle
+      document
+        .getElementById("mobile-menu-btn")
+        .addEventListener("click", function () {
+          const mobileMenu = document.getElementById("mobile-menu");
+          mobileMenu.classList.toggle("hidden");
+        });
+
+      const mobileMenuLinks = document.querySelectorAll("#mobile-menu a");
+      mobileMenuLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          document.getElementById("mobile-menu").classList.add("hidden");
+        });
+      });
+
+      // Update profile hero image
+      function updateProfileHeroImage(imageUrl) {
+        const container = document.getElementById("profile-hero-container");
+
+        if (imageUrl && imageUrl.trim() !== "") {
+          const img = document.createElement("img");
+          img.src = imageUrl;
+          img.alt = "Foto Profil";
+          img.className = "profile-hero-image";
+          img.onerror = function () {
+            this.src = "";
+            this.alt = "Gambar gagal dimuat";
+            this.style.display = "none";
+            const placeholder = document.createElement("div");
+            placeholder.className = "profile-hero-placeholder";
+            placeholder.innerHTML = "<span>👤</span>";
+            container.innerHTML = "";
+            container.appendChild(placeholder);
+          };
+          container.innerHTML = "";
+          container.appendChild(img);
+        } else {
+          container.innerHTML = `
+          <div class="profile-hero-placeholder">
+            <span>👤</span>
+          </div>
+        `;
+        }
+      }
+
+      // Render testimonials
+      function renderTestimonials() {
+        const container = document.getElementById("testimonial-container");
+
+        // Show 3 testimonials at a time, rotate through all
+        const testimonialsToShow = [];
+        for (let i = 0; i < 3; i++) {
+          const index = (currentTestimonialIndex + i) % allTestimonials.length;
+          testimonialsToShow.push(allTestimonials[index]);
+        }
+
+        container.innerHTML = testimonialsToShow
+          .map((testimonial) => {
+            const initial = testimonial.name.charAt(0).toUpperCase();
+            const stars = "⭐".repeat(testimonial.rating);
+            const gradientClass =
+              Math.random() > 0.5
+                ? "from-[#00AFFF] to-[#9C4AFF]"
+                : "from-[#9C4AFF] to-[#00AFFF]";
+            const glowClass =
+              Math.random() > 0.5 ? "neon-glow-blue" : "neon-glow-purple";
+
+            return `
+          <div class="glass-card rounded-2xl p-8 relative testimonial-slide">
+            <div class="testimonial-dots absolute top-4 left-4"></div>
+            <div class="testimonial-dots absolute top-4 left-8"></div>
+            <div class="testimonial-dots absolute top-4 left-12"></div>
+            
+            <div class="flex items-center mb-6 mt-4">
+              <div class="w-16 h-16 bg-gradient-to-br ${gradientClass} rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4 ${glowClass}">
+                ${initial}
+              </div>
+              <div>
+                <h4 class="font-bold text-xl">${testimonial.name}</h4>
+                <p class="text-sm text-gray-400">${testimonial.role}</p>
+              </div>
+            </div>
+            <div class="flex mb-4">
+              <span class="text-yellow-400 text-xl">${stars}</span>
+            </div>
+            <p class="text-gray-300 italic leading-relaxed">"${testimonial.comment}"</p>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      // Rotate testimonials
+      function startTestimonialRotation() {
+        if (testimonialInterval) {
+          clearInterval(testimonialInterval);
+        }
+
+        if (allTestimonials.length > 3) {
+          testimonialInterval = setInterval(() => {
+            currentTestimonialIndex =
+              (currentTestimonialIndex + 3) % allTestimonials.length;
+            renderTestimonials();
+          }, 5000);
+        }
+      }
+
+      // Initialize testimonials on page load
+      renderTestimonials();
+      startTestimonialRotation();
+
+      // Element SDK Configuration
+      const defaultConfig = {
+        hero_heading:
+          "Multiservice Digital Freelancer — Design, Website, & Document Expert",
+        hero_subheading:
+          "Mengerjakan proyek digital dari rumah: desain, website, dokumen, skripsi, dan kebutuhan kreatif lainnya.",
+        profile_image_url: "",
+        about_description:
+          "Saya adalah freelancer yang menyediakan layanan desain digital, editing skripsi, data entry, hingga pembuatan website sederhana. Berpengalaman dalam berbagai proyek digital dengan fokus pada kualitas dan ketepatan waktu.",
+        cta_heading: "Siap Mengerjakan Proyek Anda!",
+        cta_subheading:
+          "Hubungi saya untuk desain, website, atau kebutuhan dokumen Anda. Konsultasi gratis!",
+        brand_name: "Digital Multiservice",
+        whatsapp_number: "6282345967212",
+        instagram_handle: "mas_.dar_.",
+        background_color: "#0A0A12",
+        neon_blue_color: "#00AFFF",
+        neon_purple_color: "#9C4AFF",
+        text_color: "#ffffff",
+      };
+
+      async function onConfigChange(config) {
+        const heroHeading = config.hero_heading || defaultConfig.hero_heading;
+        const heroSubheading =
+          config.hero_subheading || defaultConfig.hero_subheading;
+        const profileImageUrl =
+          config.profile_image_url || defaultConfig.profile_image_url;
+        const aboutDescription =
+          config.about_description || defaultConfig.about_description;
+        const ctaHeading = config.cta_heading || defaultConfig.cta_heading;
+        const ctaSubheading =
+          config.cta_subheading || defaultConfig.cta_subheading;
+        const brandName = config.brand_name || defaultConfig.brand_name;
+        const whatsappNumber =
+          config.whatsapp_number || defaultConfig.whatsapp_number;
+        const instagramHandle =
+          config.instagram_handle || defaultConfig.instagram_handle;
+        const neonBlueColor =
+          config.neon_blue_color || defaultConfig.neon_blue_color;
+        const neonPurpleColor =
+          config.neon_purple_color || defaultConfig.neon_purple_color;
+        const textColor = config.text_color || defaultConfig.text_color;
+
+        document.getElementById("hero-heading").innerHTML = heroHeading.replace(
+          "—",
+          "<br/>"
+        );
+        document.getElementById("hero-subheading").textContent = heroSubheading;
+        document.getElementById("about-description").textContent =
+          aboutDescription;
+        document.getElementById("cta-heading").innerHTML = ctaHeading;
+        document.getElementById("cta-subheading").textContent = ctaSubheading;
+        document.getElementById("nav-brand").textContent = brandName;
+        document.getElementById("footer-brand").textContent = brandName;
+
+        updateProfileHeroImage(profileImageUrl);
+
+        const whatsappLink = `https://wa.me/${whatsappNumber}`;
+        document.getElementById("cta-whatsapp-btn").href = whatsappLink;
+        document.getElementById("footer-whatsapp").href = whatsappLink;
+        document
+          .getElementById("footer-whatsapp")
+          .querySelector("span").textContent = `+${whatsappNumber.substring(
+          0,
+          2
+        )} ${whatsappNumber.substring(2, 5)} ${whatsappNumber.substring(
+          5,
+          9
+        )} ${whatsappNumber.substring(9)}`;
+
+        const instagramLink = `https://instagram.com/${instagramHandle.replace(
+          "@",
+          ""
+        )}`;
+        document.getElementById("footer-instagram").href = instagramLink;
+        document
+          .getElementById("footer-instagram")
+          .querySelector("span").textContent = instagramHandle;
+
+        document.body.style.color = textColor;
+
+        const neonBlueTexts = document.querySelectorAll(".neon-text-blue");
+        neonBlueTexts.forEach((el) => {
+          el.style.color = neonBlueColor;
+          el.style.textShadow = `0 0 10px ${neonBlueColor}, 0 0 20px ${neonBlueColor}, 0 0 40px ${neonBlueColor}`;
+        });
+
+        const neonPurpleTexts = document.querySelectorAll(".neon-text-purple");
+        neonPurpleTexts.forEach((el) => {
+          el.style.color = neonPurpleColor;
+          el.style.textShadow = `0 0 10px ${neonPurpleColor}, 0 0 20px ${neonPurpleColor}, 0 0 40px ${neonPurpleColor}`;
+        });
+      }
+
+      function mapToCapabilities(config) {
+        return {
+          recolorables: [
+            {
+              get: () =>
+                config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                if (window.elementSdk) {
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+            },
+            {
+              get: () =>
+                config.neon_blue_color || defaultConfig.neon_blue_color,
+              set: (value) => {
+                config.neon_blue_color = value;
+                if (window.elementSdk) {
+                  window.elementSdk.setConfig({ neon_blue_color: value });
+                }
+              },
+            },
+            {
+              get: () =>
+                config.neon_purple_color || defaultConfig.neon_purple_color,
+              set: (value) => {
+                config.neon_purple_color = value;
+                if (window.elementSdk) {
+                  window.elementSdk.setConfig({ neon_purple_color: value });
+                }
+              },
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                if (window.elementSdk) {
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+            },
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined,
+        };
+      }
+
+      function mapToEditPanelValues(config) {
+        return new Map([
+          ["hero_heading", config.hero_heading || defaultConfig.hero_heading],
+          [
+            "hero_subheading",
+            config.hero_subheading || defaultConfig.hero_subheading,
+          ],
+          [
+            "profile_image_url",
+            config.profile_image_url || defaultConfig.profile_image_url,
+          ],
+          [
+            "about_description",
+            config.about_description || defaultConfig.about_description,
+          ],
+          ["cta_heading", config.cta_heading || defaultConfig.cta_heading],
+          [
+            "cta_subheading",
+            config.cta_subheading || defaultConfig.cta_subheading,
+          ],
+          ["brand_name", config.brand_name || defaultConfig.brand_name],
+          [
+            "whatsapp_number",
+            config.whatsapp_number || defaultConfig.whatsapp_number,
+          ],
+          [
+            "instagram_handle",
+            config.instagram_handle || defaultConfig.instagram_handle,
+          ],
+        ]);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+    </script>
+  </body>
+</html>
